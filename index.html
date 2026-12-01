@@ -1,0 +1,2082 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAGIVEP Loan System</title>
+
+<style>
+:root {
+  --yellow: #f5c51b;
+  --gold: #ffdf63;
+  --cream: #fff8df;
+  --white: #fffdf5;
+  --green: #164b2b;
+  --lightgreen: #e4f0d9;
+  --text: #252b20;
+  --border: #e8d99e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg,#ffdf65,#f5bd16);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px;
+}
+
+.header {
+  background: var(--cream);
+  border-radius: 15px;
+  padding: 13px 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px #80600025;
+  position: sticky;
+  top: 5px;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.brand-logo {
+  font-size: 32px;
+}
+
+.menu-btn {
+  background: transparent;
+  color: var(--green);
+  font-size: 25px;
+}
+
+.screen {
+  display: none;
+  margin-top: 15px;
+  animation: appear .25s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(5px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  box-shadow: 0 5px 15px #73540020;
+}
+
+h1,h2,h3 {
+  color: var(--green);
+}
+
+.subtitle {
+  color: #666;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.center {
+  text-align: center;
+}
+
+/* HOME */
+
+.home-banner {
+  background: linear-gradient(140deg,#fff8dc,#ffe68a);
+  text-align: center;
+  padding: 30px 18px;
+}
+
+.big-logo {
+  font-size: 95px;
+  margin: 5px;
+}
+
+.home-banner h1 {
+  font-size: clamp(42px,9vw,65px);
+  letter-spacing: 2px;
+}
+
+.tagline {
+  font-style: italic;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.home-description {
+  max-width: 450px;
+  margin: 12px auto;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.home-option {
+  background: #fff8df;
+  border: 1px solid var(--border);
+  padding: 17px 8px;
+  border-radius: 13px;
+  font-weight: bold;
+  font-size: 15px;
+  color: var(--green);
+}
+
+.home-option span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 7px;
+}
+
+.home-option:active {
+  transform: scale(.97);
+}
+
+/* BUTTONS */
+
+.btn {
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin: 3px;
+}
+
+.btn-green {
+  background: var(--green);
+  color: white;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: #282313;
+}
+
+.btn-light {
+  background: #fff1bd;
+  color: var(--green);
+  border: 1px solid var(--border);
+}
+
+.btn-red {
+  background: #ffe1dc;
+  color: #a32b20;
+}
+
+.full {
+  width: 100%;
+  margin: 5px 0;
+}
+
+/* LOAN PRODUCTS */
+
+.section-title {
+  text-align: center;
+  margin: 15px 0 20px;
+}
+
+.loan-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.loan-card {
+  background: #fffdf3;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 8px;
+  text-align: center;
+  box-shadow: 0 3px 9px #76550012;
+}
+
+.loan-icon {
+  font-size: 42px;
+}
+
+.loan-card h3 {
+  font-size: 15px;
+  margin: 7px 0;
+}
+
+.loan-card p {
+  font-size: 12px;
+  color: #686868;
+  min-height: 32px;
+}
+
+.price {
+  font-size: 13px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: var(--green);
+}
+
+/* CART */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  min-width: 400px;
+}
+
+th {
+  background: #ffedb1;
+}
+
+th,td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty button {
+  background: var(--gold);
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+
+.total-box {
+  background: #ffe47c;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0;
+}
+
+.grand-total {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* FORMS */
+
+.form-group {
+  margin: 13px 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddcf9c;
+  border-radius: 9px;
+  background: #fffdf6;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--green);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.payment-option {
+  background: #fff5d0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  margin: 10px 0;
+}
+
+.estimate {
+  background: #ffedac;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+/* RECEIPT */
+
+.receipt {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.check {
+  background: var(--green);
+  color: white;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  margin: auto auto 15px;
+}
+
+.receipt-details {
+  background: #fff2c4;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
+  margin: 18px 0;
+}
+
+.receipt-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #eadba8;
+}
+
+/* DASHBOARD */
+
+.profile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0 18px;
+}
+
+.avatar {
+  background: #ffdf80;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+
+.balance-card {
+  background: var(--green);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 12px 0;
+}
+
+.balance-card h2 {
+  color: white;
+  font-size: 29px;
+  margin-top: 5px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dash-card {
+  background: #fff4c9;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.dash-card span {
+  font-size: 28px;
+}
+
+.dash-card strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--green);
+}
+
+.info-box {
+  background: #fff8df;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* HISTORY */
+
+.status {
+  background: #d9f0d5;
+  color: var(--green);
+  padding: 5px 8px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* ABOUT */
+
+.about-logo {
+  font-size: 90px;
+  margin: 20px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  padding: 11px;
+  flex: 1;
+  border-radius: 9px;
+  background: #fff0b2;
+  font-weight: bold;
+}
+
+.tabs button.active {
+  background: var(--yellow);
+}
+
+.tab-content {
+  display: none;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.bottom-nav {
+  background: var(--cream);
+  border-radius: 15px;
+  padding: 10px 3px;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px #80600020;
+}
+
+.bottom-nav button {
+  background: transparent;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px;
+}
+
+.bottom-nav span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 3px;
+}
+
+.notice {
+  background: #fff0b6;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 13px 0;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 10px;
+  color: #777;
+}
+
+footer {
+  text-align: center;
+  padding: 18px 5px;
+  font-size: 11px;
+  color: #554b27;
+}
+
+@media(min-width:750px) {
+  .loan-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+  .home-banner {
+    padding: 50px;
+  }
+  .home-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+  /* LOGIN AND SIGN UP */
+.auth-screen {
+  display: none;
+  max-width: 450px;
+  margin: 45px auto;
+}
+
+.auth-screen.active {
+  display: block;
+}
+
+.auth-screen .panel {
+  padding: 25px;
+}
+
+.auth-screen input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin: 7px 0 15px;
+}
+
+body:not(.logged-in) .header,
+body:not(.logged-in) .screen,
+body:not(.logged-in) footer {
+  display: none;
+}
+
+body.logged-in .auth-screen {
+  display: none !important;
+}
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible !important;
+  }
+
+  #receipt {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 20px;
+  }
+
+  #receipt button {
+    display: none !important;
+  }
+
+  #receipt h1,
+  #receipt h3 {
+    color: black !important;
+    text-align: center;
+  }
+
+  #receipt p {
+    color: black !important;
+    border-bottom: 1px solid #ddd;
+    padding: 7px 0;
+  }
+}
+
+  
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- LOGIN PAGE -->
+<section id="loginPage" class="auth-screen active">
+  <div class="panel center">
+    <div class="big-logo">🌱</div>
+    <h1>SAGIVEP</h1>
+    <p class="subtitle">Welcome Back!</p>
+
+    <form onsubmit="login(event)">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+
+      <button class="btn btn-green full" type="submit">
+        Login
+      </button>
+    </form>
+
+    <p>Don't have an account?
+<a href="#" onclick="
+  document.body.classList.remove('logged-in');
+  showAuth('registerPage');
+  return false;
+">Sign Up</a>
+    </p>
+  </div>
+</section>
+
+<!-- SIGN UP PAGE -->
+<section id="registerPage" class="auth-screen">
+  <div class="panel center">
+    <div class="big-logo">🌱</div>
+    <h2>Create Account</h2>
+    <p class="subtitle">Register to SAGIVEP</p>
+
+    <form onsubmit="register(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="regEmail" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" minlength="6" required>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="regConfirm" minlength="6" required>
+      </div>
+
+      <button class="btn btn-green full" type="submit">
+        Create Account
+      </button>
+    </form>
+
+    <p>Already have an account?
+<a href="#" onclick="
+  document.body.classList.remove('logged-in');
+  showAuth('loginPage');
+  return false;
+">Login</a>
+    </p>
+  </div>
+</section>
+<!-- HEADER -->
+<header class="header">
+  <div class="brand">
+    <span class="brand-logo">🌱</span>
+    SAGIVEP
+  </div>
+  <div>
+  <button class="btn btn-light" onclick="logout()">Logout</button>
+  <button class="menu-btn" onclick="go('about')">☰</button>
+  </div>
+</header>
+
+<!-- 1 HOME -->
+<section id="home" class="screen active">
+
+  <div class="panel home-banner">
+    <div class="big-logo">🌱</div>
+    <h1>SAGIVEP</h1>
+    <p class="tagline">
+      "Giving Financial Support,<br>
+      Saving Dreams, Building Futures."
+    </p>
+
+    <p class="home-description">
+      A community-based microfinance institution
+      supporting working students, OFWs, and
+      families in need of financial assistance.
+    </p>
+
+    <div class="home-grid">
+      <button class="home-option" onclick="go('loans')">
+        <span>💰</span>
+        Apply for Loan
+      </button>
+
+      <button class="home-option" onclick="go('dashboard')">
+        <span>🐷</span>
+        My Account
+      </button>
+
+      <button class="home-option" onclick="go('about')">
+        <span>📖</span>
+        Financial Literacy
+      </button>
+
+      <button class="home-option" onclick="showHelp()">
+        <span>🎧</span>
+        Support
+      </button>
+    </div>
+
+    <button class="btn btn-green full"
+      onclick="go('loans')">
+      Get Started →
+    </button>
+  </div>
+
+</section>
+
+<!-- 2 LOAN PRODUCTS -->
+<section id="loans" class="screen">
+
+  <div class="section-title">
+    <h2>Our Loan Programs</h2>
+    <p class="subtitle">Choose a loan that fits your needs.</p>
+  </div>
+
+  <div class="loan-grid">
+
+    <div class="loan-card">
+      <div class="loan-icon">🎓</div>
+      <h3>Educational Support Loan</h3>
+      <p>For tuition, school supplies, and academic needs.</p>
+      <div class="price">₱2,000 – ₱15,000</div>
+      <button class="btn btn-yellow"
+        onclick="addLoan('education')">Apply Now</button>
+    </div>
+
+    <div class="loan-card">
+      <div class="loan-icon">🏪</div>
+      <h3>Livelihood Loan</h3>
+      <p>For starting or growing a small business.</p>
+      <div class="price">₱5,000 – ₱30,000</div>
+      <button class="btn btn-yellow"
+        onclick="addLoan('livelihood')">Apply Now</button>
+    </div>
+
+    <div class="loan-card">
+      <div class="loan-icon">✈️</div>
+      <h3>OFW Reintegration Loan</h3>
+      <p>For future plans after working abroad.</p>
+      <div class="price">₱10,000 – ₱50,000</div>
+      <button class="btn btn-yellow"
+        onclick="addLoan('ofw')">Apply Now</button>
+    </div>
+
+    <div class="loan-card">
+      <div class="loan-icon">🚨</div>
+      <h3>Emergency Microloan</h3>
+      <p>For urgent and essential expenses.</p>
+      <div class="price">₱2,000 – ₱10,000</div>
+      <button class="btn btn-yellow"
+        onclick="addLoan('emergency')">Apply Now</button>
+    </div>
+
+  </div>
+
+  <button class="btn btn-light full" onclick="go('home')">
+    ← Back to Home
+  </button>
+
+</section>
+
+<!-- 3 CART -->
+<section id="cart" class="screen">
+
+  <div class="panel">
+
+    <div class="section-title">
+      <h2>Your Application Cart</h2>
+    </div>
+
+    <div id="cartContent"></div>
+
+    <div class="total-box" id="cartTotal"></div>
+
+    <div class="notice">
+      Your loan application will be reviewed for approval.
+    </div>
+
+    <button class="btn btn-light" onclick="go('loans')">
+      ← Back
+    </button>
+
+    <button class="btn btn-light" onclick="clearCart()">
+      Clear
+    </button>
+
+    <button class="btn btn-green" onclick="goToApplication()">
+      Proceed to Application →
+    </button>
+
+  </div>
+
+</section>
+
+<!-- 4 APPLICATION -->
+<section id="application" class="screen">
+
+  <div class="panel">
+
+    <div class="section-title">
+      <h2>Application Details</h2>
+      <p class="subtitle">Please complete the form below.</p>
+    </div>
+
+    <form id="loanForm">
+
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="name" required
+          placeholder="Enter your full name">
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label>Age *</label>
+          <input type="number" id="age"
+            min="18" max="100" required>
+        </div>
+
+        <div class="form-group">
+          <label>Contact Number *</label>
+          <input type="tel" id="phone"
+            required placeholder="09XXXXXXXXX">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>Address *</label>
+        <input type="text" id="address" required
+          placeholder="Complete address">
+      </div>
+
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="email" required
+          placeholder="example@gmail.com">
+      </div>
+
+      <div class="form-group">
+        <label>Loan Purpose</label>
+        <select id="purpose" required>
+          <option value="">Select purpose</option>
+          <option>Educational Expenses</option>
+          <option>Business / Livelihood</option>
+          <option>OFW Reintegration</option>
+          <option>Emergency Expenses</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Loan Amount</label>
+        <select id="amount" required
+          onchange="calculate()">
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Repayment Term</label>
+        <select id="term" onchange="calculate()">
+          <option value="6">6 Months</option>
+          <option value="12">12 Months</option>
+          <option value="18">18 Months</option>
+          <option value="24">24 Months</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="payment">
+          <option>Bank Transfer (Partner Bank)</option>
+          <option>Over-the-counter</option>
+        </select>
+      </div>
+
+      <div class="estimate">
+        Monthly Payment:<br>
+        <span id="monthly">₱0.00</span>
+      </div>
+
+      <div class="notice">
+        Estimated interest: 2% per month using
+        flat-rate calculation. Final terms are
+        subject to review.
+      </div>
+
+      <button type="button" class="btn btn-light"
+        onclick="go('cart')">← Back</button>
+
+      <button type="submit" class="btn btn-green">
+        Confirm Application ✓
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- 5 RECEIPT -->
+
+<section id="receipt" class="screen">
+
+  <div class="panel">
+
+    <h1>Application Receipt</h1>
+    <p class="subtitle">SAGIVEP Loan Support System</p>
+
+    <div id="receiptDetails"></div>
+
+    <button class="btn btn-yellow full"
+      onclick="printReceipt()">
+      🖨️ Print Receipt
+    </button>
+
+    <button class="btn btn-red full"
+      onclick="go('home')">
+      Back to Home
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- 6 DASHBOARD -->
+<section id="dashboard" class="screen">
+
+  <div class="panel">
+
+    <div class="profile">
+      <div class="avatar">👩🏻</div>
+      <div>
+        <h3 id="welcome">Hello!</h3>
+        <p class="subtitle">
+          Let's achieve your goals together. 💛
+        </p>
+      </div>
+    </div>
+
+    <div class="balance-card">
+      Loan Balance
+      <h2 id="balance">₱0.00</h2>
+      <p>Latest application amount</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="dash-card">
+        <span>📅</span>
+        Next Payment
+        <strong id="nextPayment">Not scheduled</strong>
+      </div>
+
+      <div class="dash-card">
+        <span>📋</span>
+        Application
+        <strong id="dashStatus">No application</strong>
+      </div>
+
+      <div class="dash-card" onclick="go('history')">
+        <span>💰</span>
+        Payment History
+        <strong>View Records</strong>
+      </div>
+
+      <div class="dash-card" onclick="go('about')">
+        <span>🎧</span>
+        Contact Us
+        <strong>Get Help</strong>
+      </div>
+
+    </div>
+
+    <div class="info-box" id="loanDetails">
+      No loan application yet.
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+
+    <button onclick="go('home')">
+      <span>🏠</span>Home
+    </button>
+
+    <button onclick="go('loans')">
+      <span>📋</span>Loans
+    </button>
+
+    <button onclick="go('dashboard')">
+      <span>👤</span>Profile
+    </button>
+
+    <button onclick="go('about')">
+      <span>☰</span>More
+    </button>
+
+  </div>
+
+</section>
+
+<!-- 7 HISTORY -->
+<section id="history" class="screen">
+
+  <div class="panel">
+
+    <div class="section-title">
+      <h2>Transaction History</h2>
+      <p class="subtitle">Your application records.</p>
+    </div>
+
+    <div id="historyContent"></div>
+
+    <button class="btn btn-green full"
+      onclick="exportRecords()">
+      ↓ Export Records
+    </button>
+
+    <button class="btn btn-light full"
+      onclick="go('dashboard')">
+      ← Back
+    </button>
+
+  </div>
+
+</section>
+
+  <!-- 8 ABOUT -->
+<section id="about" class="screen">
+
+  <div class="panel">
+
+    <div class="tabs">
+
+      <button class="active"
+        onclick="showTab('aboutInfo',this)">
+        About
+      </button>
+
+      <button onclick="showTab('settingsInfo',this)">
+        Settings
+      </button>
+
+      <button onclick="showTab('helpInfo',this)">
+        Help
+      </button>
+
+    </div>
+
+    <div id="aboutInfo" class="tab-content active">
+
+      <div class="about-logo">🌱</div>
+
+      <h1>SAGIVEP</h1>
+
+      <p class="tagline">
+        "Giving Financial Support,
+        Saving Dreams, Building Futures."
+      </p>
+
+      <p style="margin-top:15px">
+        SAGIVEP is a community-based microfinance
+        institution concept in Famy, Laguna,
+        helping working students, OFWs, and
+        single parents achieve financial independence.
+      </p>
+
+      <br>
+      <p><b>Version 1.0.0</b></p>
+
+    </div>
+
+    <div id="settingsInfo" class="tab-content">
+
+      <h2>Settings</h2>
+      <p class="subtitle">
+        Manage your demonstration data.
+      </p>
+
+      <button class="btn btn-red full"
+        onclick="deleteData()">
+        Clear All Saved Data
+      </button>
+
+    </div>
+
+    <div id="helpInfo" class="tab-content">
+
+            <h2>Help & Support</h2>
+
+      <p>
+        Need assistance? Follow these steps:
+      </p>
+
+      <p style="margin-top:15px">
+        1. Select a loan program.<br>
+        2. Review your application cart.<br>
+        3. Complete the application form.<br>
+        4. Save your application receipt.<br>
+        5. Check your dashboard for updates.
+      </p>
+
+      <div class="notice">
+        This is a student project demonstration.
+        No actual financial transactions are processed.
+      </div>
+
+    </div>
+
+    <button class="btn btn-yellow full"
+      onclick="go('home')">
+      Back to Home
+    </button>
+
+  </div>
+
+</section>
+
+<footer>
+  SAGIVEP © 2026 | Loan Support System
+  <br>Student Project Demonstration
+</footer>
+
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+  
+// SUPABASE CONNECTION
+const SAGIVEP_URL = "https://cixnbhxknlqstmbxiuom.supabase.co";
+
+const SAGIVEP_KEY = "sb_publishable_5u1VpO3bXeUp6gv9Euy2Zg_kQmoJvfT";
+
+const sb = window.supabase.createClient(
+  SAGIVEP_URL,
+  SAGIVEP_KEY
+);
+
+// LOGIN AND SIGN UP
+
+function showAuth(pageId) {
+  document.querySelectorAll(".auth-screen").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+}
+
+// REGISTER
+async function register(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const password = document.getElementById("regPassword").value;
+  const confirmPassword = document.getElementById("regConfirm").value;
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match.");
+    return;
+  }
+
+  const { data, error } = await sb.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name
+      }
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("registerPage").querySelector("form").reset();
+
+  if (data.session) {
+    alert("Account created successfully!");
+  } else {
+    alert("Registration successful! Please check your email to confirm your account before logging in.");
+  }
+
+  showAuth("loginPage");
+}
+
+// LOGIN
+async function login(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await sb.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.body.classList.add("logged-in");
+
+  document.getElementById("loginPage").querySelector("form").reset();
+
+  alert("Welcome to SAGIVEP!");
+
+  go("home");
+}
+
+// LOGOUT
+async function logout() {
+  const { error } = await sb.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+    document.body.classList.remove("logged-in");
+
+  showAuth("loginPage");
+
+  alert("You have successfully logged out.");
+}
+
+// CHECK LOGIN SESSION
+window.addEventListener("DOMContentLoaded", async function() {
+  const { data, error } = await sb.auth.getSession();
+
+  if (error) {
+    console.error("Session error:", error.message);
+  }
+
+  if (data.session) {
+    document.body.classList.add("logged-in");
+    go("home");
+  } else {
+    document.body.classList.remove("logged-in");
+    showAuth("loginPage");
+  }
+});
+
+// AUTH STATE LISTENER
+sb.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    document.body.classList.add("logged-in");
+  } else {
+    document.body.classList.remove("logged-in");
+  }
+});
+// LOAN PROGRAMS
+
+const loans = {
+  education: {
+    name: "Educational Support Loan",
+    icon: "🎓",
+    min: 2000,
+    max: 15000,
+    purpose: "Educational Expenses"
+  },
+
+  livelihood: {
+    name: "Livelihood Loan",
+    icon: "🏪",
+    min: 5000,
+    max: 30000,
+    purpose: "Business / Livelihood"
+  },
+
+  ofw: {
+    name: "OFW Reintegration Loan",
+    icon: "✈️",
+    min: 10000,
+    max: 50000,
+    purpose: "OFW Reintegration"
+  },
+
+  emergency: {
+    name: "Emergency Microloan",
+    icon: "🚨",
+    min: 2000,
+    max: 10000,
+    purpose: "Emergency Expenses"
+  }
+};
+
+let selectedLoan = "";
+  let latestApplication = null;
+  
+  function getSelectedLoan() {
+  if (selectedLoan && loans[selectedLoan]) {
+    return selectedLoan;
+  }
+
+  return "";
+  }
+
+// FORMAT MONEY
+
+function money(value) {
+  return "₱" + Number(value).toLocaleString("en-PH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+// NAVIGATION
+
+function go(id) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  if (id === "cart") renderCart();
+  if (id === "dashboard") renderDashboard();
+  if (id === "history") renderHistory();
+
+  window.scrollTo(0,0);
+}
+
+// ADD LOAN TO CART
+
+function addLoan(id) {
+  selectedLoan = id;
+  go("cart");
+  }
+
+// CART
+
+function renderCart() {
+
+  const content = document.getElementById("cartContent");
+  const total = document.getElementById("cartTotal");
+
+  if (!selectedLoan || !loans[selectedLoan]) {
+
+    content.innerHTML =
+      '<div class="empty">Your cart is empty.<br>Select a loan program first.</div>';
+
+    total.innerHTML = "";
+  return;
+  }
+
+  const loan = loans[selectedLoan];
+  content.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Amount</th>
+        </tr>
+
+        <tr>
+          <td>${loan.icon} ${loan.name}</td>
+          <td>1</td>
+          <td>${money(loan.min)}</td>
+        </tr>
+      </table>
+    </div>
+  `;
+
+  total.innerHTML = `
+    <div class="total-line">
+      <span>Selected Loan</span>
+      <b>${loan.name}</b>
+    </div>
+
+    <div class="total-line">
+      <span>Starting Amount</span>
+      <b>${money(loan.min)}</b>
+    </div>
+  `;
+}
+// CLEAR CART
+
+function clearCart() {
+  selectedLoan = "";
+  renderCart();
+        }
+
+// APPLICATION FORM
+
+function goToApplication() {
+  const activeLoanId = getSelectedLoan();
+
+  if (!activeLoanId || !loans[activeLoanId]) {
+    alert("Please select a loan first.");
+    go("loans");
+    return;
+  }
+
+  const loan = loans[activeLoanId];
+  document.getElementById("loanForm").dataset.loanId = activeLoanId;
+
+  const amount = document.getElementById("amount");
+
+  amount.innerHTML = `
+    <option value="${loan.min}">
+      ${money(loan.min)}
+    </option>
+
+    <option value="${Math.round((loan.min + loan.max) / 2)}">
+      ${money(Math.round((loan.min + loan.max) / 2))}
+    </option>
+
+    <option value="${loan.max}">
+      ${money(loan.max)}
+    </option>
+  `;
+
+  document.getElementById("purpose").value = loan.purpose;
+
+  go("application");
+  calculate();
+}
+
+  
+// LOAN CALCULATION
+
+function calculate() {
+
+  const amount = Number(
+    document.getElementById("amount").value
+  );
+
+  const term = Number(
+    document.getElementById("term").value
+  );
+
+  const interest = amount * 0.02 * term;
+  const total = amount + interest;
+  const monthly = total / term;
+
+  return {
+    interest: interest,
+    total: total,
+    monthly: monthly
+  };
+  }
+    //submit appp
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const loanForm = document.getElementById("loanForm");
+
+  loanForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    alert("1. Submit event working!");
+
+    try {
+
+      const activeLoanId = loanForm.dataset.loanId;
+
+      if (!activeLoanId || !loans[activeLoanId]) {
+        alert("Please select a loan program first.");
+        go("loans");
+        return;
+      }
+
+      alert("2. Checking user...");
+
+      const { data: authData, error: authError } =
+        await sb.auth.getUser();
+
+      if (authError) {
+        throw new Error("Authentication: " + authError.message);
+      }
+
+      if (!authData.user) {
+        alert("Please log in first.");
+        showAuth("loginPage");
+        return;
+      }
+
+      alert("3. User verified!");
+
+      const user = authData.user;
+      const age = Number(document.getElementById("age").value);
+      const amount = Number(document.getElementById("amount").value);
+      const loan = loans[activeLoanId];
+
+      if (age < 18) {
+        alert("Applicants must be at least 18 years old.");
+        return;
+      }
+
+      if (amount < loan.min || amount > loan.max) {
+        alert("Invalid loan amount.");
+        return;
+      }
+
+      const calculation = calculate();
+
+      const applicationNumber =
+        "SGV" + Date.now().toString().slice(-8);
+
+      const application = {
+        application_number: applicationNumber,
+        user_id: user.id,
+        applicant_name: document.getElementById("name").value.trim(),
+        age: age,
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        email: user.email,
+        loan_type: loan.name,
+        loan_amount: amount,
+        purpose: document.getElementById("purpose").value,
+        term: Number(document.getElementById("term").value),
+        payment_method: document.getElementById("payment").value,
+        interest: calculation.interest,
+        total_amount: calculation.total,
+        monthly_payment: calculation.monthly,
+        status: "Pending"
+      };
+      alert("4. Saving application...");
+
+      const { data, error } = await sb
+        .from("loan_applications")
+        .insert(application)
+        .select()
+        .single();
+
+      if (error) {
+        throw new Error("Database: " + error.message);
+      }
+
+      if (!data) {
+        throw new Error("No application data returned.");
+      }
+
+      alert("5. Application saved!");
+
+      const receipt = {
+        id: data.application_number,
+        date: new Date(data.created_at).toLocaleDateString(),
+        name: application.applicant_name,
+        age: application.age,
+        phone: application.phone,
+        address: application.address,
+        email: application.email,
+        loan: application.loan_type,
+        purpose: application.purpose,
+        amount: application.loan_amount,
+        term: application.term,
+        payment: application.payment_method,
+        interest: application.interest,
+        total: application.total_amount,
+        monthly: application.monthly_payment,
+        status: "Pending Review"
+      };
+
+      latestApplication = receipt;
+
+      showReceipt(receipt);
+      go("receipt");
+
+      alert("Application submitted successfully!");
+
+      this.reset();
+      selectedLoan = "";
+      loanForm.dataset.loanId = "";
+
+    } catch (error) {
+
+      console.error("APPLICATION ERROR:", error);
+
+      alert("Application Error: " + error.message);
+
+    }
+
+  });
+
+});
+
+// BASIC HTML ESCAPING
+
+function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(char) {
+
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+
+  });
+
+}
+
+// DASHBOARD
+
+async function renderDashboard() {
+
+  const { data: authData, error: authError } =
+    await sb.auth.getUser();
+
+  if (authError || !authData.user) {
+    document.getElementById("welcome").textContent = "Hello!";
+    document.getElementById("balance").textContent = money(0);
+    document.getElementById("nextPayment").textContent = "Not scheduled";
+    document.getElementById("dashStatus").textContent = "No application";
+    document.getElementById("loanDetails").textContent =
+      "No loan application yet. Apply for a loan to get started.";
+    return;
+  }
+
+  const user = authData.user;
+
+  const { data: records, error } = await sb
+    .from("loan_applications")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Dashboard error:", error.message);
+    document.getElementById("loanDetails").textContent =
+      "Unable to load application details.";
+    return;
+  }
+
+  const app = records && records.length > 0 ? records[0] : null;
+
+  if (!app) {
+    document.getElementById("welcome").textContent =
+      "Hello, " + (user.user_metadata?.full_name || "User") + "!";
+
+    document.getElementById("balance").textContent = money(0);
+    document.getElementById("nextPayment").textContent = "Not scheduled";
+    document.getElementById("dashStatus").textContent = "No application";
+    document.getElementById("loanDetails").textContent =
+      "No loan application yet. Apply for a loan to get started.";
+
+    return;
+  }
+
+  document.getElementById("welcome").textContent =
+    "Hello, " + escapeHTML(app.applicant_name) + "!";
+
+  document.getElementById("balance").textContent =
+    money(app.loan_amount);
+
+  document.getElementById("nextPayment").textContent =
+    app.term + " Months";
+
+  document.getElementById("dashStatus").textContent =
+    escapeHTML(app.status);
+
+  document.getElementById("loanDetails").innerHTML = `
+    <b>My Loan Details</b><br>
+    Application No.: ${escapeHTML(app.application_number)}<br>
+    Loan Type: ${escapeHTML(app.loan_type)}<br>
+    Loan Amount: ${money(app.loan_amount)}<br>
+    Interest: ${money(app.interest)}<br>
+    Monthly Payment: ${money(app.monthly_payment)}<br>
+    Status: ${escapeHTML(app.status)}
+  `;
+}
+// EXPORT RECORDS - SUPABASE
+  async function exportRecords() {
+
+  const { data: authData, error: authError } =
+    await sb.auth.getUser();
+
+  if (authError || !authData.user) {
+    alert("Please log in first.");
+    return;
+  }
+
+  const { data: records, error } = await sb
+    .from("loan_applications")
+    .select("*")
+    .eq("user_id", authData.user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Export error:", error.message);
+    alert("Unable to export records: " + error.message);
+    return;
+  }
+
+  if (!records || records.length === 0) {
+    alert("No records to export.");
+    return;
+  }
+
+  const columns = [
+    "application_number",
+    "created_at",
+    "applicant_name",
+    "loan_type",
+    "loan_amount",
+    "term",
+    "monthly_payment",
+    "status"
+  ];
+
+  const csv = [
+    columns.join(","),
+
+    ...records.map(app =>
+      columns.map(key =>
+        '"' + String(app[key] ?? "").replace(/"/g, '""') + '"'
+      ).join(",")
+    )
+
+  ].join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+    const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "SAGIVEP_Records.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+
+  alert("Records exported successfully!");
+}
+
+// ABOUT TABS
+
+function showTab(id, button) {
+
+  document.querySelectorAll(".tab-content").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  document.querySelectorAll(".tabs button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  button.classList.add("active");
+
+}
+
+// SUPPORT
+
+function showHelp() {
+
+  go("about");
+
+  showTab(
+    "helpInfo",
+    document.querySelectorAll(".tabs button")[2]
+  );
+
+}
+
+// DELETE DATA
+
+async function deleteData() {
+
+  const confirmDelete = confirm(
+    "Are you sure you want to delete all your demonstration records?"
+  );
+
+  if (!confirmDelete) return;
+
+  console.log("STEP 1: Submit triggered");
+
+  const { data: authData, error: authError } =
+    await sb.auth.getUser();
+
+  if (authError || !authData.user) {
+    alert("Please log in first.");
+    return;
+  }
+
+  const { error } = await sb
+    .from("loan_applications")
+    .delete()
+    .eq("user_id", authData.user.id);
+
+  if (error) {
+    console.error(error);
+    alert("Unable to delete records: " + error.message);
+    return;
+  }
+
+  selectedLoan = "";
+  latestApplication = null;
+
+  renderDashboard();
+  renderHistory();
+  alert("Demo records cleared successfully.");
+  }
+
+
+  // LOGIN AND SIGN UP
+
+function showAuth(id) {
+  document.querySelectorAll(".auth-screen").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+  
+// SUPABASE SIGN UP
+async function register(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+
+  if (password !== confirm) {
+    alert("Passwords do not match!");
+    return;
+  }
+
+  const { data, error } = await sb.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name
+      }
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  event.target.reset();
+
+  if (data.session) {
+    alert("Account created successfully!");
+    document.body.classList.add("logged-in");
+
+    document.getElementById("name").value = name;
+    document.getElementById("email").value = email;
+
+    go("home");
+  } else {
+    alert("Registration successful! Please check your email to confirm your account before logging in.");
+    showAuth("loginPage");
+  }
+}
+// SUPABASE LOGIN
+async function login(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await sb.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  const user = data.user;
+  const name = user.user_metadata.full_name || "";
+
+  document.body.classList.add("logged-in");
+
+  document.getElementById("name").value = name;
+  document.getElementById("email").value = user.email;
+
+  go("home");
+  alert("Welcome to SAGIVEP, " + name + "!");
+}
+
+
+// SUPABASE LOGOUT
+async function logout() {
+  const { error } = await sb.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.body.classList.remove("logged-in");
+  showAuth("loginPage");
+
+  alert("You have logged out.");
+}
+
+
+// CHECK EXISTING LOGIN SESSION
+async function checkLoginSession() {
+  const { data, error } = await sb.auth.getSession();
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const session = data.session;
+
+  if (session) {
+    const user = session.user;
+    const name = user.user_metadata.full_name || "";
+
+    document.body.classList.add("logged-in");
+
+    document.getElementById("name").value = name;
+    document.getElementById("email").value = user.email;
+
+    go("home");
+  } else {
+    document.body.classList.remove("logged-in");
+    showAuth("loginPage");
+  }
+}
+  // DISPLAY RECEIPT
+
+function showReceipt(receipt) {
+  document.getElementById("receiptDetails").innerHTML = `
+    <h3>Application Details</h3>
+
+    <p><strong>Application No.:</strong> ${escapeHTML(receipt.id)}</p>
+    <p><strong>Date:</strong> ${escapeHTML(receipt.date)}</p>
+    <p><strong>Applicant Name:</strong> ${escapeHTML(receipt.name)}</p>
+    <p><strong>Loan Type:</strong> ${escapeHTML(receipt.loan)}</p>
+    <p><strong>Loan Amount:</strong> ${money(receipt.amount)}</p>
+    <p><strong>Purpose:</strong> ${escapeHTML(receipt.purpose)}</p>
+    <p><strong>Payment Term:</strong> ${escapeHTML(receipt.term)} Months</p>
+    <p><strong>Payment Method:</strong> ${escapeHTML(receipt.payment)}</p>
+    <p><strong>Interest:</strong> ${money(receipt.interest)}</p>
+    <p><strong>Total Amount:</strong> ${money(receipt.total)}</p>
+    <p><strong>Monthly Payment:</strong> ${money(receipt.monthly)}</p>
+    <p><strong>Status:</strong> ${escapeHTML(receipt.status)}</p>
+  `;
+ }
+  // INITIALIZE
+document.addEventListener("DOMContentLoaded", async () => {
+
+  await checkLoginSession();
+
+  renderCart();
+  renderDashboard();
+  renderHistory();
+
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      document.body.classList.remove("logged-in");
+      showAuth("loginPage");
+    }
+  });
+
+});
+  
+function printReceipt() {
+  const receipt = document.getElementById("receiptDetails");
+
+  if (!receipt || !receipt.innerHTML.trim()) {
+    alert("Receipt details not found!");
+    return;
+  }
+
+  window.print();
+  }
+
+  </script>
+</body>
+</html>
+      
+  
+    
+    
+  
+  
+<!-- 8 ABOUT -->
+<section id=

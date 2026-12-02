@@ -645,6 +645,43 @@ body.logged-in .auth-screen {
   }
 }
 
+.settings-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fffdf5;
+  border: 1px solid #e8d99e;
+  border-radius: 13px;
+  padding: 15px;
+  margin: 12px 0;
+  text-align: left;
+}
+
+.settings-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff3c4;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.settings-info h3 {
+  color: #164b2b;
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.settings-info p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
   
 </style>
 </head>
@@ -1296,71 +1333,50 @@ body.logged-in .auth-screen {
 
   <h2>Settings</h2>
   <p class="subtitle">
-    Manage your account preferences and saved data.
+    Manage your account and application preferences.
   </p>
 
-  <div style="
-    background:#fff8df;
-    border:1px solid #e8d99e;
-    border-radius:12px;
-    padding:15px;
-    margin-top:18px;
-    text-align:left;
-  ">
-
-    <h3 style="font-size:16px">
-      ⚙️ Data Management
-    </h3>
-
-    <p style="
-      font-size:13px;
-      color:#666;
-      line-height:1.6;
-      margin-top:7px;
-    ">
-      Manage the information saved in your SAGIVEP account.
-    </p>
-
+  <div class="settings-card">
+    <div class="settings-icon">👤</div>
+    <div class="settings-info">
+      <h3>Account Information</h3>
+      <p>View your registered account details.</p>
+    </div>
   </div>
 
-  <div style="
-    background:#fff1ee;
-    border:1px solid #f0c4bd;
-    border-radius:12px;
-    padding:16px;
-    margin-top:15px;
-    text-align:left;
-  ">
+  <div class="settings-card">
+    <div class="settings-icon">🔒</div>
+    <div class="settings-info">
+      <h3>Security</h3>
+      <p>Keep your account protected and secure.</p>
+    </div>
+  </div>
 
+  <div class="settings-card">
+    <div class="settings-icon">🔔</div>
+    <div class="settings-info">
+      <h3>Notifications</h3>
+      <p>Manage updates about your loan applications.</p>
+    </div>
+  </div>
 
+  <div class="settings-card">
+    <div class="settings-icon">⚙️</div>
+    <div class="settings-info">
+      <h3>App Preferences</h3>
+      <p>Manage your application display preferences.</p>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <div class="settings-icon">🌱</div>
+    <div class="settings-info">
+      <h3>About SAGIVEP</h3>
+      <p>Loan Support System · Version 1.0.0</p>
+    </div>
   </div>
 
 </div>
-
-    <!-- HELP -->
-    <div id="helpInfo" class="tab-content">
-      <h2>Help & Support</h2>
-
-      <p>Need assistance? Follow these steps:</p>
-
-      <p style="margin-top:15px;line-height:1.8">
-        1. Select a loan program.<br>
-        2. Review your application cart.<br>
-        3. Complete the application form.<br>
-        4. Save your application receipt.<br>
-        5. Check your dashboard for updates.
-      </p>
-    </div>
-
-    <button class="btn btn-yellow full"
-      onclick="go('home')">
-      Back to Home
-    </button>
-
-  </div>
-
-</section>
-
 <footer>
   SAGIVEP © 2026 | Loan Support System
 </footer>
@@ -2034,6 +2050,62 @@ function showHelp() {
     document.querySelectorAll(".tabs button")[2]
   );
 
+}
+
+// DELETE DATA
+
+
+
+async function deleteData() {
+
+  const confirmDelete = confirm(
+    "Are you sure you want to delete all your saved applications?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+
+    const { data: authData, error: authError } =
+      await sb.auth.getUser();
+
+    if (authError || !authData.user) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const userId = authData.user.id;
+
+    const { data, error } = await sb
+      .from("loan_applications")
+      .delete()
+      .eq("user_id", userId)
+      .select();
+
+    if (error) {
+      console.error("DELETE ERROR:", error);
+      alert("Delete failed: " + error.message);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      alert("No records were deleted. Check your user_id and Supabase DELETE policy.");
+      console.log("Deleted records:", data);
+      return;
+    }
+
+    selectedLoan = "";
+    latestApplication = null;
+
+    if (typeof renderDashboard === "function") renderDashboard();
+    if (typeof renderHistory === "function") renderHistory();
+
+    alert(data.length + " application(s) successfully deleted!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong: " + error.message);
+  }
 }
 
 

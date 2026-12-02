@@ -1419,40 +1419,43 @@ body.logged-in .auth-screen {
 </div>
 
 <!-- HELP -->
+
 <div id="helpInfo" class="tab-content">
 
   <h2>Help & Support</h2>
-  <p class="subtitle">
-    Find answers and learn how to use SAGIVEP.
-  </p>
+  <p class="subtitle">Learn how to use SAGIVEP.</p>
 
-  <div class="settings-card">
+  <div class="settings-card"
+    onclick="showHelpDetail('applyHelp')">
     <span class="settings-icon">📝</span>
     <span class="settings-info">
       <h3>How to Apply</h3>
-      <p>Choose a loan program, complete the form, and submit your application.</p>
+      <p>Learn how to submit a loan application.</p>
     </span>
+    <span>›</span>
   </div>
 
-  <div class="settings-card">
+  <div class="settings-card"
+    onclick="showHelpDetail('trackHelp')">
     <span class="settings-icon">📋</span>
     <span class="settings-info">
       <h3>Track Your Application</h3>
-      <p>Check your application status through your dashboard and history.</p>
+      <p>Learn how to check your application status.</p>
     </span>
+    <span>›</span>
   </div>
 
-  <div class="settings-card">
+  <div class="settings-card"
+    onclick="showHelpDetail('receiptHelp')">
     <span class="settings-icon">🧾</span>
     <span class="settings-info">
       <h3>Application Receipt</h3>
-      <p>View and print your application receipt after submission.</p>
+      <p>Learn how to view and print your receipt.</p>
     </span>
+    <span>›</span>
   </div>
 
-  <div class="notice">
-    Need assistance? Contact the SAGIVEP support team.
-  </div>
+  <div id="helpDetails"></div>
 
 </div>
 
@@ -2130,6 +2133,161 @@ function showHelp() {
     showTab("helpInfo", helpButton);
   }
 }
+
+//helpdetail
+  function showHelpDetail(type) {
+  const container = document.getElementById("helpDetails");
+
+  const helpContent = {
+    applyHelp: `
+      <h3>📝 How to Apply</h3>
+      <p>1. Open the Loan Programs page.</p>
+      <p>2. Choose your preferred loan program.</p>
+      <p>3. Complete the application form.</p>
+      <p>4. Review your information and submit.</p>
+    `,
+    trackHelp: `
+      <h3>📋 Track Your Application</h3>
+      <p>1. Open your Dashboard or History.</p>
+      <p>2. Find your submitted application.</p>
+      <p>3. Review its current application status.</p>
+    `,
+    receiptHelp: `
+      <h3>🧾 Application Receipt</h3>
+      <p>1. Open your submitted application receipt.</p>
+      <p>2. Review the application details.</p>
+      <p>3. Select Print Receipt to open the print preview.</p>
+    `
+  };
+
+  container.innerHTML = `
+    <div class="settings-detail">
+      ${helpContent[type] || "<p>Help topic not found.</p>"}
+    </div>
+  `;
+  }
+
+  //opensettings
+async function openSetting(setting) {
+
+  const container = document.getElementById("settingDetails");
+
+  if (!container) {
+    alert("Settings section not found!");
+    return;
+  }
+
+  container.innerHTML = "<p>Loading...</p>";
+
+  if (setting === "accountSetting") {
+
+    const { data, error } = await sb.auth.getUser();
+
+    if (error || !data.user) {
+      container.innerHTML = "<p>Please log in first.</p>";
+      return;
+    }
+
+    const user = data.user;
+
+    const fullName =
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      "Not provided";
+
+    container.innerHTML = `
+      <div class="settings-detail">
+        <h3>👤 Account Information</h3>
+        <p><b>Full Name:</b> ${escapeSettingText(fullName)}</p>
+        <p><b>Email:</b> ${escapeSettingText(user.email || "Not available")}</p>
+        <p><b>Account ID:</b> ${escapeSettingText(user.id)}</p>
+      </div>
+    `;
+
+  } else if (setting === "securitySetting") {
+
+    container.innerHTML = `
+      <div class="settings-detail">
+        <h3>🔒 Security</h3>
+        <p>Update your account password.</p>
+        <input type="password" id="newPassword"
+          placeholder="New password" minlength="6">
+        <button class="btn btn-green full"
+          onclick="changeAccountPassword()">
+          Update Password
+        </button>
+      </div>
+    `;
+
+  } else if (setting === "notificationSetting") {
+
+    container.innerHTML = `
+      <div class="settings-detail">
+        <h3>🔔 Notifications</h3>
+        <label>
+          <input type="checkbox" id="appNotifications">
+          Enable application notifications
+        </label>
+        <p>This preference is currently for this browser only.</p>
+      </div>
+    `;
+
+  } else if (setting === "preferenceSetting") {
+
+    container.innerHTML = `
+      <div class="settings-detail">
+        <h3>⚙️ App Preferences</h3>
+        <p>SAGIVEP uses its default green, yellow, and cream theme.</p>
+      </div>
+    `;
+
+  } else if (setting === "aboutSetting") {
+
+    container.innerHTML = `
+      <div class="settings-detail">
+        <h3>🌱 About SAGIVEP</h3>
+        <p>Loan Support System</p>
+        <p>Version 1.0.0</p>
+      </div>
+    `;
+
+  } else {
+    container.innerHTML = "<p>Setting not found.</p>";
+  }
+}
+
+function escapeSettingText(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+async function changeAccountPassword() {
+
+  const password = document.getElementById("newPassword").value;
+
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters.");
+    return;
+  }
+
+  const { error } = await sb.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    alert("Unable to update password: " + error.message);
+    return;
+  }
+
+  alert("Password updated successfully!");
+  document.getElementById("settingDetails").innerHTML = "";
+}
+
 
   // LOGIN AND SIGN UP
 

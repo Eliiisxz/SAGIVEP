@@ -11,7 +11,7 @@
   --yellow: #f5c51b;
   --gold: #ffdf63;
   --cream: #fff8df;
-  --white: #fffdf5;
+  --white: #fffdf5; 
   --green: #164b2b;
   --lightgreen: #e4f0d9;
   --text: #252b20;
@@ -645,16 +645,24 @@ body.logged-in .auth-screen {
   }
 }
 
+
 .settings-card {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
   background: #fffdf5;
   border: 1px solid #e8d99e;
   border-radius: 13px;
-  padding: 15px;
+  padding: 14px;
   margin: 12px 0;
   text-align: left;
+  cursor: pointer;
+  color: #252b20;
+}
+
+.settings-card:active {
+  background: #fff3c4;
 }
 
 .settings-icon {
@@ -669,6 +677,10 @@ body.logged-in .auth-screen {
   font-size: 21px;
 }
 
+.settings-info {
+  flex: 1;
+}
+
 .settings-info h3 {
   color: #164b2b;
   font-size: 15px;
@@ -678,8 +690,28 @@ body.logged-in .auth-screen {
 .settings-info p {
   color: #777;
   font-size: 12px;
-  line-height: 1.5;
   margin: 0;
+}
+
+.settings-detail {
+  background: #fff8df;
+  border: 1px solid #e8d99e;
+  border-radius: 13px;
+  padding: 16px;
+  text-align: left;
+}
+
+.settings-detail h3 {
+  color: #164b2b;
+  margin-top: 0;
+}
+
+.settings-detail input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #e8d99e;
+  border-radius: 8px;
 }
 
   
@@ -1328,6 +1360,7 @@ body.logged-in .auth-screen {
     </div>
 
 
+
 <!-- SETTINGS -->
 <div id="settingsInfo" class="tab-content">
 
@@ -1336,47 +1369,93 @@ body.logged-in .auth-screen {
     Manage your account and application preferences.
   </p>
 
-  <div class="settings-card">
-    <div class="settings-icon">👤</div>
-    <div class="settings-info">
+  <button class="settings-card" onclick="openSetting('accountSetting')">
+    <span class="settings-icon">👤</span>
+    <span class="settings-info">
       <h3>Account Information</h3>
-      <p>View your registered account details.</p>
-    </div>
-  </div>
+      <p>View your registered name and email.</p>
+    </span>
+    <span>›</span>
+  </button>
 
-  <div class="settings-card">
-    <div class="settings-icon">🔒</div>
-    <div class="settings-info">
+  <button class="settings-card" onclick="openSetting('securitySetting')">
+    <span class="settings-icon">🔒</span>
+    <span class="settings-info">
       <h3>Security</h3>
-      <p>Keep your account protected and secure.</p>
-    </div>
-  </div>
+      <p>Manage your account password.</p>
+    </span>
+    <span>›</span>
+  </button>
 
-  <div class="settings-card">
-    <div class="settings-icon">🔔</div>
-    <div class="settings-info">
+  <button class="settings-card" onclick="openSetting('notificationSetting')">
+    <span class="settings-icon">🔔</span>
+    <span class="settings-info">
       <h3>Notifications</h3>
-      <p>Manage updates about your loan applications.</p>
-    </div>
-  </div>
+      <p>Manage application updates.</p>
+    </span>
+    <span>›</span>
+  </button>
 
-  <div class="settings-card">
-    <div class="settings-icon">⚙️</div>
-    <div class="settings-info">
+  <button class="settings-card" onclick="openSetting('preferenceSetting')">
+    <span class="settings-icon">⚙️</span>
+    <span class="settings-info">
       <h3>App Preferences</h3>
-      <p>Manage your application display preferences.</p>
-    </div>
-  </div>
+      <p>Manage display preferences.</p>
+    </span>
+    <span>›</span>
+  </button>
 
-  <div class="settings-card">
-    <div class="settings-icon">🌱</div>
-    <div class="settings-info">
+  <button class="settings-card" onclick="openSetting('aboutSetting')">
+    <span class="settings-icon">🌱</span>
+    <span class="settings-info">
       <h3>About SAGIVEP</h3>
       <p>Loan Support System · Version 1.0.0</p>
-    </div>
+    </span>
+    <span>›</span>
+  </button>
+
+  <div id="settingDetails" style="margin-top:18px"></div>
+
+</div>
+
+<!-- HELP -->
+<div id="helpInfo" class="tab-content">
+
+  <h2>Help & Support</h2>
+  <p class="subtitle">
+    Find answers and learn how to use SAGIVEP.
+  </p>
+
+  <div class="settings-card">
+    <span class="settings-icon">📝</span>
+    <span class="settings-info">
+      <h3>How to Apply</h3>
+      <p>Choose a loan program, complete the form, and submit your application.</p>
+    </span>
+  </div>
+
+  <div class="settings-card">
+    <span class="settings-icon">📋</span>
+    <span class="settings-info">
+      <h3>Track Your Application</h3>
+      <p>Check your application status through your dashboard and history.</p>
+    </span>
+  </div>
+
+  <div class="settings-card">
+    <span class="settings-icon">🧾</span>
+    <span class="settings-info">
+      <h3>Application Receipt</h3>
+      <p>View and print your application receipt after submission.</p>
+    </span>
+  </div>
+
+  <div class="notice">
+    Need assistance? Contact the SAGIVEP support team.
   </div>
 
 </div>
+
 <footer>
   SAGIVEP © 2026 | Loan Support System
 </footer>
@@ -2042,72 +2121,15 @@ function showTutorial(id) {
 // SUPPORT
 
 function showHelp() {
-
   go("about");
 
-  showTab(
-    "helpInfo",
-    document.querySelectorAll(".tabs button")[2]
-  );
+  const helpButton = [...document.querySelectorAll("#about .tabs button")]
+    .find(button => button.textContent.trim() === "Help");
 
-}
-
-// DELETE DATA
-
-
-
-async function deleteData() {
-
-  const confirmDelete = confirm(
-    "Are you sure you want to delete all your saved applications?"
-  );
-
-  if (!confirmDelete) return;
-
-  try {
-
-    const { data: authData, error: authError } =
-      await sb.auth.getUser();
-
-    if (authError || !authData.user) {
-      alert("Please log in first.");
-      return;
-    }
-
-    const userId = authData.user.id;
-
-    const { data, error } = await sb
-      .from("loan_applications")
-      .delete()
-      .eq("user_id", userId)
-      .select();
-
-    if (error) {
-      console.error("DELETE ERROR:", error);
-      alert("Delete failed: " + error.message);
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      alert("No records were deleted. Check your user_id and Supabase DELETE policy.");
-      console.log("Deleted records:", data);
-      return;
-    }
-
-    selectedLoan = "";
-    latestApplication = null;
-
-    if (typeof renderDashboard === "function") renderDashboard();
-    if (typeof renderHistory === "function") renderHistory();
-
-    alert(data.length + " application(s) successfully deleted!");
-
-  } catch (error) {
-    console.error(error);
-    alert("Something went wrong: " + error.message);
+  if (helpButton) {
+    showTab("helpInfo", helpButton);
   }
 }
-
 
   // LOGIN AND SIGN UP
 

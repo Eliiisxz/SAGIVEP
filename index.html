@@ -1109,7 +1109,8 @@ body.logged-in .auth-screen {
 
 </section>
 
-  <!-- 8 ABOUT -->
+
+<!-- 8 ABOUT -->
 <section id="about" class="screen">
 
   <div class="panel">
@@ -1119,6 +1120,10 @@ body.logged-in .auth-screen {
       <button class="active"
         onclick="showTab('aboutInfo',this)">
         About
+      </button>
+
+      <button onclick="showTab('literacyInfo',this)">
+        Financial Literacy
       </button>
 
       <button onclick="showTab('settingsInfo',this)">
@@ -1131,10 +1136,10 @@ body.logged-in .auth-screen {
 
     </div>
 
+    <!-- ABOUT -->
     <div id="aboutInfo" class="tab-content active">
 
       <div class="about-logo">🌱</div>
-
       <h1>SAGIVEP</h1>
 
       <p class="tagline">
@@ -1144,9 +1149,9 @@ body.logged-in .auth-screen {
 
       <p style="margin-top:15px">
         SAGIVEP is a community-based microfinance
-        institution concept in Famy, Laguna,
-        helping working students, OFWs, and
-        single parents achieve financial independence.
+        institution in Famy, Laguna, helping working
+        students, OFWs, and single parents achieve
+        financial independence.
       </p>
 
       <br>
@@ -1154,41 +1159,215 @@ body.logged-in .auth-screen {
 
     </div>
 
-    <div id="settingsInfo" class="tab-content">
+    <!-- FINANCIAL LITERACY -->
+    <div id="literacyInfo" class="tab-content">
 
-      <h2>Settings</h2>
+      <h2>Financial Literacy</h2>
       <p class="subtitle">
-        Manage your demonstration data.
+        Learn simple ways to manage your money wisely.
       </p>
 
-      <button class="btn btn-red full"
-        onclick="deleteData()">
-        Clear All Saved Data
-      </button>
+      <div class="loan-card" style="margin-top:15px">
+        <div class="loan-icon">💰</div>
+        <h3>How to Save Money</h3>
+        <p>Learn how to build savings and manage expenses.</p>
+        <button class="btn btn-yellow full"
+          onclick="showTutorial('saveTutorial')">
+          Read Tutorial
+        </button>
+      </div>
+
+      <div class="loan-card" style="margin-top:12px">
+        <div class="loan-icon">📊</div>
+        <h3>How to Manage Profit</h3>
+        <p>Learn how to handle income and business profit.</p>
+        <button class="btn btn-yellow full"
+          onclick="showTutorial('profitTutorial')">
+          Read Tutorial
+        </button>
+      </div>
+
+      <div class="loan-card" style="margin-top:12px">
+        <div class="loan-icon">📈</div>
+        <h3>How to Do a Proper Investment</h3>
+        <p>Understand investment basics and financial risks.</p>
+        <button class="btn btn-yellow full"
+          onclick="showTutorial('investmentTutorial')">
+          Read Tutorial
+        </button>
+      </div>
 
     </div>
 
-    <div id="helpInfo" class="tab-content">
+    <!-- SAVINGS TUTORIAL -->
+    <div id="saveTutorial" class="tab-content">
+      <h2>💰 How to Save Money</h2>
 
-            <h2>Help & Support</h2>
-
-      <p>
-        Need assistance? Follow these steps:
+      <p style="margin-top:12px;line-height:1.7">
+        Saving money means keeping a portion of your income
+        for future needs instead of spending everything.
       </p>
 
-      <p style="margin-top:15px">
+      <h3 style="margin-top:15px">Tips for Saving Money</h3>
+
+      <p style="margin-top:10px;line-height:1.9">
+        1. Set a clear savings goal.<br>
+        2. Save a portion of your income regularly.<br>
+        3. Avoid unnecessary spending.<br>
+        4. Track your daily expenses.<br>
+        5. Keep your savings separate from spending money.
+      </p>
+
+      <div class="notice">
+        Small savings can grow over time when you practice
+        saving regularly.
+      </div>
+
+      <button class="btn btn-light full"
+        onclick="showTutorial('literacyInfo')">
+        ← Back to Tutorials
+      </button>
+    </div>
+
+    <!-- PROFIT TUTORIAL -->
+    <div id="profitTutorial" class="tab-content">
+      <h2>📊 How to Manage Profit</h2>
+
+      <p style="margin-top:12px;line-height:1.7">
+        Profit is the money left after subtracting business
+        expenses from total sales or income.
+      </p>
+
+      <h3 style="margin-top:15px">Tips for Managing Profit</h3>
+
+      <p style="margin-top:10px;line-height:1.9">
+        1. Record all sales and expenses.<br>
+        2. Separate your capital from your profit.<br>
+        3. Set aside money for future business needs.<br>
+        4. Avoid spending all your earnings.<br>
+        5. Review your income regularly.
+      </p>
+
+      <div class="notice">
+        Proper profit management helps a business stay
+        organized and prepare for future expenses.
+      </div>
+
+      <button class="btn btn-light full"
+        onclick="showTutorial('literacyInfo')">
+        ← Back to Tutorials
+      </button>
+    </div>
+
+    <!-- INVESTMENT TUTORIAL -->
+    <div id="investmentTutorial" class="tab-content">
+      <h2>📈 How to Do a Proper Investment</h2>
+
+      <p style="margin-top:12px;line-height:1.7">
+        Investing means putting money into an asset or
+        opportunity with the goal of gaining value or income
+        over time. Investments also involve risks.
+      </p>
+
+      <h3 style="margin-top:15px">Tips for Investing</h3>
+
+      <p style="margin-top:10px;line-height:1.9">
+        1. Learn about an investment first.<br>
+        2. Understand its possible risks.<br>
+        3. Avoid offers promising guaranteed high returns.<br>
+        4. Do not invest money needed for essential expenses.<br>
+        5. Make informed financial decisions.
+      </p>
+
+      <div class="notice">
+        Every investment has risks. Understand your options
+        before making a decision.
+      </div>
+
+      <button class="btn btn-light full"
+        onclick="showTutorial('literacyInfo')">
+        ← Back to Tutorials
+      </button>
+    </div>
+
+
+<!-- SETTINGS -->
+<div id="settingsInfo" class="tab-content">
+
+  <h2>Settings</h2>
+  <p class="subtitle">
+    Manage your account preferences and saved data.
+  </p>
+
+  <div style="
+    background:#fff8df;
+    border:1px solid #e8d99e;
+    border-radius:12px;
+    padding:15px;
+    margin-top:18px;
+    text-align:left;
+  ">
+
+    <h3 style="font-size:16px">
+      ⚙️ Data Management
+    </h3>
+
+    <p style="
+      font-size:13px;
+      color:#666;
+      line-height:1.6;
+      margin-top:7px;
+    ">
+      Manage the information saved in your SAGIVEP account.
+    </p>
+
+  </div>
+
+  <div style="
+    background:#fff1ee;
+    border:1px solid #f0c4bd;
+    border-radius:12px;
+    padding:16px;
+    margin-top:15px;
+    text-align:left;
+  ">
+
+    <h3 style="color:#a32b20;font-size:16px">
+      ⚠️ Danger Zone
+    </h3>
+
+    <p style="
+      font-size:13px;
+      color:#74534f;
+      line-height:1.6;
+      margin:8px 0 13px;
+    ">
+      Clear your saved application and demonstration
+      records. This action may not be undone.
+    </p>
+
+    <button class="btn btn-red full"
+      onclick="deleteData()">
+      🗑️ Clear All Saved Data
+    </button>
+
+  </div>
+
+</div>
+
+    <!-- HELP -->
+    <div id="helpInfo" class="tab-content">
+      <h2>Help & Support</h2>
+
+      <p>Need assistance? Follow these steps:</p>
+
+      <p style="margin-top:15px;line-height:1.8">
         1. Select a loan program.<br>
         2. Review your application cart.<br>
         3. Complete the application form.<br>
         4. Save your application receipt.<br>
         5. Check your dashboard for updates.
       </p>
-
-      <div class="notice">
-        This is a student project demonstration.
-        No actual financial transactions are processed.
-      </div>
-
     </div>
 
     <button class="btn btn-yellow full"
@@ -1202,10 +1381,7 @@ body.logged-in .auth-screen {
 
 <footer>
   SAGIVEP © 2026 | Loan Support System
-  <br>Student Project Demonstration
 </footer>
-
-</div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1306,7 +1482,8 @@ async function logout() {
     alert(error.message);
     return;
   }
-    document.body.classList.remove("logged-in");
+
+  document.body.classList.remove("logged-in");
 
   showAuth("loginPage");
 
@@ -1375,7 +1552,7 @@ const loans = {
 };
 
 let selectedLoan = "";
-  let latestApplication = null;
+let latestApplication = null;
   
   function getSelectedLoan() {
   if (selectedLoan && loans[selectedLoan]) {
@@ -1431,7 +1608,8 @@ function renderCart() {
       '<div class="empty">Your cart is empty.<br>Select a loan program first.</div>';
 
     total.innerHTML = "";
-  return;
+
+    return;
   }
 
   const loan = loans[selectedLoan];
@@ -1530,8 +1708,9 @@ function calculate() {
     total: total,
     monthly: monthly
   };
-  }
-    //submit appp
+}
+
+  //submit appp
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -1608,6 +1787,7 @@ document.addEventListener("DOMContentLoaded", () => {
         monthly_payment: calculation.monthly,
         status: "Pending"
       };
+
       alert("4. Saving application...");
 
       const { data, error } = await sb
@@ -1671,7 +1851,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // BASIC HTML ESCAPING
 
 function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function(char) {
+
+  return String(value).replace(/[&<>"']/g, function(char) {
 
     return {
       "&": "&amp;",
@@ -1755,7 +1936,8 @@ async function renderDashboard() {
   `;
 }
 // EXPORT RECORDS - SUPABASE
-  async function exportRecords() {
+
+async function exportRecords() {
 
   const { data: authData, error: authError } =
     await sb.auth.getUser();
@@ -1807,7 +1989,8 @@ async function renderDashboard() {
   const blob = new Blob(["\uFEFF" + csv], {
     type: "text/csv;charset=utf-8;"
   });
-    const url = URL.createObjectURL(blob);
+
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
   link.href = url;
@@ -1840,6 +2023,24 @@ function showTab(id, button) {
 
 }
 
+  
+function showTutorial(id) {
+
+  document.querySelectorAll("#about .tab-content").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  const tutorial = document.getElementById(id);
+
+  if (tutorial) {
+    tutorial.classList.add("active");
+  } else {
+    alert("Tutorial not found!");
+  }
+
+}
+
+
 // SUPPORT
 
 function showHelp() {
@@ -1855,42 +2056,59 @@ function showHelp() {
 
 // DELETE DATA
 
+
+
 async function deleteData() {
 
   const confirmDelete = confirm(
-    "Are you sure you want to delete all your demonstration records?"
+    "Are you sure you want to delete all your saved applications?"
   );
 
   if (!confirmDelete) return;
 
-  console.log("STEP 1: Submit triggered");
+  try {
 
-  const { data: authData, error: authError } =
-    await sb.auth.getUser();
+    const { data: authData, error: authError } =
+      await sb.auth.getUser();
 
-  if (authError || !authData.user) {
-    alert("Please log in first.");
-    return;
-  }
+    if (authError || !authData.user) {
+      alert("Please log in first.");
+      return;
+    }
 
-  const { error } = await sb
-    .from("loan_applications")
-    .delete()
-    .eq("user_id", authData.user.id);
+    const userId = authData.user.id;
 
-  if (error) {
+    const { data, error } = await sb
+      .from("loan_applications")
+      .delete()
+      .eq("user_id", userId)
+      .select();
+
+    if (error) {
+      console.error("DELETE ERROR:", error);
+      alert("Delete failed: " + error.message);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      alert("No records were deleted. Check your user_id and Supabase DELETE policy.");
+      console.log("Deleted records:", data);
+      return;
+    }
+
+    selectedLoan = "";
+    latestApplication = null;
+
+    if (typeof renderDashboard === "function") renderDashboard();
+    if (typeof renderHistory === "function") renderHistory();
+
+    alert(data.length + " application(s) successfully deleted!");
+
+  } catch (error) {
     console.error(error);
-    alert("Unable to delete records: " + error.message);
-    return;
+    alert("Something went wrong: " + error.message);
   }
-
-  selectedLoan = "";
-  latestApplication = null;
-
-  renderDashboard();
-  renderHistory();
-  alert("Demo records cleared successfully.");
-  }
+}
 
 
   // LOGIN AND SIGN UP
@@ -1948,6 +2166,8 @@ async function register(event) {
     showAuth("loginPage");
   }
 }
+
+
 // SUPABASE LOGIN
 async function login(event) {
   event.preventDefault();
@@ -2039,8 +2259,9 @@ function showReceipt(receipt) {
     <p><strong>Monthly Payment:</strong> ${money(receipt.monthly)}</p>
     <p><strong>Status:</strong> ${escapeHTML(receipt.status)}</p>
   `;
- }
-  // INITIALIZE
+}
+
+// INITIALIZE
 document.addEventListener("DOMContentLoaded", async () => {
 
   await checkLoginSession();
@@ -2072,11 +2293,3 @@ function printReceipt() {
   </script>
 </body>
 </html>
-      
-  
-    
-    
-  
-  
-<!-- 8 ABOUT -->
-<section id=

@@ -2036,62 +2036,6 @@ function showHelp() {
 
 }
 
-// DELETE DATA
-
-
-
-async function deleteData() {
-
-  const confirmDelete = confirm(
-    "Are you sure you want to delete all your saved applications?"
-  );
-
-  if (!confirmDelete) return;
-
-  try {
-
-    const { data: authData, error: authError } =
-      await sb.auth.getUser();
-
-    if (authError || !authData.user) {
-      alert("Please log in first.");
-      return;
-    }
-
-    const userId = authData.user.id;
-
-    const { data, error } = await sb
-      .from("loan_applications")
-      .delete()
-      .eq("user_id", userId)
-      .select();
-
-    if (error) {
-      console.error("DELETE ERROR:", error);
-      alert("Delete failed: " + error.message);
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      alert("No records were deleted. Check your user_id and Supabase DELETE policy.");
-      console.log("Deleted records:", data);
-      return;
-    }
-
-    selectedLoan = "";
-    latestApplication = null;
-
-    if (typeof renderDashboard === "function") renderDashboard();
-    if (typeof renderHistory === "function") renderHistory();
-
-    alert(data.length + " application(s) successfully deleted!");
-
-  } catch (error) {
-    console.error(error);
-    alert("Something went wrong: " + error.message);
-  }
-}
-
 
   // LOGIN AND SIGN UP
 

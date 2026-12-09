@@ -713,7 +713,22 @@ body.logged-in .auth-screen {
   border: 1px solid #e8d99e;
   border-radius: 8px;
 }
+.back-home-btn {
+  display: block;
+  background: #f5c51b;
+  color: #164b2b;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 25px auto 5px;
+}
 
+.back-home-btn:hover {
+  background: #ffdf63;
+}
   
 </style>
 </head>
@@ -837,7 +852,7 @@ body.logged-in .auth-screen {
         My Account
       </button>
 
-      <button class="home-option" onclick="go('about')">
+      <button class="home-option" onclick="go('literacy')">
         <span>📖</span>
         Financial Literacy
       </button>
@@ -1181,32 +1196,16 @@ body.logged-in .auth-screen {
 
 <!-- 8 ABOUT -->
 <section id="about" class="screen">
-
   <div class="panel">
-
     <div class="tabs">
-
-      <button class="active"
-        onclick="showTab('aboutInfo',this)">
-        About
-      </button>
-
-      <button onclick="showTab('literacyInfo',this)">
-        Financial Literacy
-      </button>
-
-      <button onclick="showTab('settingsInfo',this)">
-        Settings
-      </button>
-
-      <button onclick="showTab('helpInfo',this)">
-        Help
-      </button>
-
+      <button class="active" onclick="showTab('aboutInfo',this)">About</button>
+      <button onclick="showTab('settingsInfo',this)">Settings</button>
+      <button onclick="showTab('helpInfo',this)">Help</button>
     </div>
 
     <!-- ABOUT -->
     <div id="aboutInfo" class="tab-content active">
+      
 
       <div class="about-logo">🌱</div>
       <h1>SAGIVEP</h1>
@@ -1225,141 +1224,10 @@ body.logged-in .auth-screen {
 
       <br>
       <p><b>Version 1.0.0</b></p>
-
-    </div>
-
-    <!-- FINANCIAL LITERACY -->
-    <div id="literacyInfo" class="tab-content">
-
-      <h2>Financial Literacy</h2>
-      <p class="subtitle">
-        Learn simple ways to manage your money wisely.
-      </p>
-
-      <div class="loan-card" style="margin-top:15px">
-        <div class="loan-icon">💰</div>
-        <h3>How to Save Money</h3>
-        <p>Learn how to build savings and manage expenses.</p>
-        <button class="btn btn-yellow full"
-          onclick="showTutorial('saveTutorial')">
-          Read Tutorial
-        </button>
-      </div>
-
-      <div class="loan-card" style="margin-top:12px">
-        <div class="loan-icon">📊</div>
-        <h3>How to Manage Profit</h3>
-        <p>Learn how to handle income and business profit.</p>
-        <button class="btn btn-yellow full"
-          onclick="showTutorial('profitTutorial')">
-          Read Tutorial
-        </button>
-      </div>
-
-      <div class="loan-card" style="margin-top:12px">
-        <div class="loan-icon">📈</div>
-        <h3>How to Do a Proper Investment</h3>
-        <p>Understand investment basics and financial risks.</p>
-        <button class="btn btn-yellow full"
-          onclick="showTutorial('investmentTutorial')">
-          Read Tutorial
-        </button>
-      </div>
-
-    </div>
-
-    <!-- SAVINGS TUTORIAL -->
-    <div id="saveTutorial" class="tab-content">
-      <h2>💰 How to Save Money</h2>
-
-      <p style="margin-top:12px;line-height:1.7">
-        Saving money means keeping a portion of your income
-        for future needs instead of spending everything.
-      </p>
-
-      <h3 style="margin-top:15px">Tips for Saving Money</h3>
-
-      <p style="margin-top:10px;line-height:1.9">
-        1. Set a clear savings goal.<br>
-        2. Save a portion of your income regularly.<br>
-        3. Avoid unnecessary spending.<br>
-        4. Track your daily expenses.<br>
-        5. Keep your savings separate from spending money.
-      </p>
-
-      <div class="notice">
-        Small savings can grow over time when you practice
-        saving regularly.
-      </div>
-
-      <button class="btn btn-light full"
-        onclick="showTutorial('literacyInfo')">
-        ← Back to Tutorials
+      <button class="back-home-btn" onclick="go('home')">
+  ← Back to Home
       </button>
     </div>
-
-    <!-- PROFIT TUTORIAL -->
-    <div id="profitTutorial" class="tab-content">
-      <h2>📊 How to Manage Profit</h2>
-
-      <p style="margin-top:12px;line-height:1.7">
-        Profit is the money left after subtracting business
-        expenses from total sales or income.
-      </p>
-
-      <h3 style="margin-top:15px">Tips for Managing Profit</h3>
-
-      <p style="margin-top:10px;line-height:1.9">
-        1. Record all sales and expenses.<br>
-        2. Separate your capital from your profit.<br>
-        3. Set aside money for future business needs.<br>
-        4. Avoid spending all your earnings.<br>
-        5. Review your income regularly.
-      </p>
-
-      <div class="notice">
-        Proper profit management helps a business stay
-        organized and prepare for future expenses.
-      </div>
-
-      <button class="btn btn-light full"
-        onclick="showTutorial('literacyInfo')">
-        ← Back to Tutorials
-      </button>
-    </div>
-
-    <!-- INVESTMENT TUTORIAL -->
-    <div id="investmentTutorial" class="tab-content">
-      <h2>📈 How to Do a Proper Investment</h2>
-
-      <p style="margin-top:12px;line-height:1.7">
-        Investing means putting money into an asset or
-        opportunity with the goal of gaining value or income
-        over time. Investments also involve risks.
-      </p>
-
-      <h3 style="margin-top:15px">Tips for Investing</h3>
-
-      <p style="margin-top:10px;line-height:1.9">
-        1. Learn about an investment first.<br>
-        2. Understand its possible risks.<br>
-        3. Avoid offers promising guaranteed high returns.<br>
-        4. Do not invest money needed for essential expenses.<br>
-        5. Make informed financial decisions.
-      </p>
-
-      <div class="notice">
-        Every investment has risks. Understand your options
-        before making a decision.
-      </div>
-
-      <button class="btn btn-light full"
-        onclick="showTutorial('literacyInfo')">
-        ← Back to Tutorials
-      </button>
-    </div>
-
-
 
 <!-- SETTINGS -->
 <div id="settingsInfo" class="tab-content">
@@ -1408,6 +1276,7 @@ body.logged-in .auth-screen {
   <button class="settings-card" onclick="openSetting('aboutSetting')">
     <span class="settings-icon">🌱</span>
     <span class="settings-info">
+      
       <h3>About SAGIVEP</h3>
       <p>Loan Support System · Version 1.0.0</p>
     </span>
@@ -1415,12 +1284,17 @@ body.logged-in .auth-screen {
   </button>
 
   <div id="settingDetails" style="margin-top:18px"></div>
+  <button class="back-home-btn" onclick="go('home')">
+  ← Back to Home
+  </button>
+  
 
 </div>
 
 <!-- HELP -->
 
 <div id="helpInfo" class="tab-content">
+
 
   <h2>Help & Support</h2>
   <p class="subtitle">Learn how to use SAGIVEP.</p>
@@ -1456,8 +1330,163 @@ body.logged-in .auth-screen {
   </div>
 
   <div id="helpDetails"></div>
+  <button class="back-home-btn" onclick="go('home')">
+  ← Back to Home
+  </button>
 
 </div>
+  </div>
+</section>
+
+<!-- FINANCIAL LITERACY PAGE -->
+<section id="literacy" class="screen">
+  <div class="panel">
+
+    <div id="literacyInfo" class="tab-content active">
+      <h2>Financial Literacy</h2>
+      <p class="subtitle">
+        Learn simple ways to manage your money wisely.
+      </p>
+
+      <div class="loan-card" style="margin-top:15px">
+        <div class="loan-icon">💰</div>
+        <h3>How to Save Money</h3>
+        <p>Learn how to build savings and manage expenses.</p>
+        <button class="btn btn-yellow full"
+          onclick="showTutorial('saveTutorial')">
+          Read Tutorial
+        </button>
+      </div>
+
+      <div class="loan-card" style="margin-top:12px">
+        <div class="loan-icon">📊</div>
+        <h3>How to Manage Profit</h3>
+        <p>Learn how to handle income and business profit.</p>
+        <button class="btn btn-yellow full"
+          onclick="showTutorial('profitTutorial')">
+          Read Tutorial
+        </button>
+      </div>
+
+      <div class="loan-card" style="margin-top:12px">
+        <div class="loan-icon">📈</div>
+        <h3>How to Do a Proper Investment</h3>
+        <p>Understand investment basics and financial risks.</p>
+        <button class="btn btn-yellow full"
+          onclick="showTutorial('investmentTutorial')">
+          Read Tutorial
+        </button>
+      </div>
+
+      <button class="back-home-btn" onclick="go('home')">
+        ← Back to Home
+      </button>
+    </div>
+
+    <!-- SAVINGS TUTORIAL -->
+<div id="saveTutorial" class="tab-content">
+  <h2>💰 How to Save Money</h2>
+
+  <p style="margin-top:12px;line-height:1.7">
+    Saving money means keeping a portion of your income
+    for future needs instead of spending everything.
+  </p>
+
+  <h3 style="margin-top:15px">Tips for Saving Money</h3>
+
+  <p style="margin-top:10px;line-height:1.9">
+    1. Set a clear savings goal.<br>
+    2. Save a portion of your income regularly.<br>
+    3. Avoid unnecessary spending.<br>
+    4. Track your daily expenses.<br>
+    5. Keep your savings separate from spending money.
+  </p>
+
+  <div class="notice">
+    Small savings can grow over time when you practice
+    saving regularly.
+  </div>
+
+  <button class="btn btn-light full"
+    onclick="showTutorial('literacyInfo')">
+    ← Back to Tutorials
+  </button>
+
+  <button class="back-home-btn" onclick="go('home')">
+    ← Back to Home
+  </button>
+</div>
+
+    <!-- PROFIT TUTORIAL -->
+<div id="profitTutorial" class="tab-content">
+  <h2>📊 How to Manage Profit</h2>
+
+  <p style="margin-top:12px;line-height:1.7">
+    Profit is the money left after subtracting business
+    expenses from total sales or income.
+  </p>
+
+  <h3 style="margin-top:15px">Tips for Managing Profit</h3>
+
+  <p style="margin-top:10px;line-height:1.9">
+    1. Record all sales and expenses.<br>
+    2. Separate your capital from your profit.<br>
+    3. Set aside money for future business needs.<br>
+    4. Avoid spending all your earnings.<br>
+    5. Review your income regularly.
+  </p>
+
+  <div class="notice">
+    Proper profit management helps a business stay
+    organized and prepare for future expenses.
+  </div>
+
+  <button class="btn btn-light full"
+    onclick="showTutorial('literacyInfo')">
+    ← Back to Tutorials
+  </button>
+
+  <button class="back-home-btn" onclick="go('home')">
+    ← Back to Home
+  </button>
+</div>
+<!-- INVESTMENT TUTORIAL -->
+<div id="investmentTutorial" class="tab-content">
+  <h2>📈 How to Do a Proper Investment</h2>
+
+  <p style="margin-top:12px;line-height:1.7">
+    Investing means putting money into an asset or
+    opportunity with the goal of gaining value or income
+    over time. Investments also involve risks.
+  </p>
+
+  <h3 style="margin-top:15px">Tips for Investing</h3>
+
+  <p style="margin-top:10px;line-height:1.9">
+    1. Learn about an investment first.<br>
+    2. Understand its possible risks.<br>
+    3. Avoid offers promising guaranteed high returns.<br>
+    4. Do not invest money needed for essential expenses.<br>
+    5. Make informed financial decisions.
+  </p>
+
+  <div class="notice">
+    Every investment has risks. Understand your options
+    before making a decision.
+  </div>
+
+  <button class="btn btn-light full"
+    onclick="showTutorial('literacyInfo')">
+    ← Back to Tutorials
+  </button>
+
+  <button class="back-home-btn" onclick="go('home')">
+    ← Back to Home
+  </button>
+</div>
+  </div>
+</section>
+
 
 <footer>
   SAGIVEP © 2026 | Loan Support System
@@ -2089,37 +2118,41 @@ async function exportRecords() {
 
 function showTab(id, button) {
 
-  document.querySelectorAll(".tab-content").forEach(tab => {
+  // Only switch tabs inside the About section.
+  // This keeps Financial Literacy tutorials visible.
+  document.querySelectorAll("#about .tab-content").forEach(tab => {
     tab.classList.remove("active");
   });
 
-  document.querySelectorAll(".tabs button").forEach(btn => {
+  document.querySelectorAll("#about .tabs button").forEach(btn => {
     btn.classList.remove("active");
   });
 
-  document.getElementById(id).classList.add("active");
+  const selectedTab = document.getElementById(id);
 
-  button.classList.add("active");
+  if (selectedTab && document.querySelector("#about").contains(selectedTab)) {
+    selectedTab.classList.add("active");
+    button.classList.add("active");
+  }
 
 }
 
   
 function showTutorial(id) {
-
-  document.querySelectorAll("#about .tab-content").forEach(tab => {
-    tab.classList.remove("active");
-  });
+  document.querySelectorAll("#literacy .tab-content")
+    .forEach(tab => {
+      tab.classList.remove("active");
+    });
 
   const tutorial = document.getElementById(id);
 
   if (tutorial) {
     tutorial.classList.add("active");
+    window.scrollTo(0, 0);
   } else {
     alert("Tutorial not found!");
   }
-
 }
-
 
 // SUPPORT
 
